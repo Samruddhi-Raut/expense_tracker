@@ -11,7 +11,7 @@ export default function ExpenseNew() {
   }
 
   return (
-    <section>
+    <section className="form-page">
       <div className="page-header">
         <h1>Add expense</h1>
       </div>

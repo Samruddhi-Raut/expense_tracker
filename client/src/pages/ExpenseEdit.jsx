@@ -53,7 +53,7 @@ export default function ExpenseEdit() {
   }
 
   return (
-    <section>
+    <section className="form-page">
       <div className="page-header">
         <h1>Edit expense</h1>
       </div>

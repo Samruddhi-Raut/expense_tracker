@@ -260,6 +260,11 @@ tbody tr:hover {
   text-align: right;
 }
 
+.form-page {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
 /* Auth layout */
 .auth-page {
   min-height: 100vh;
