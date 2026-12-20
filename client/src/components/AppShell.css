@@ -1,7 +1,7 @@
 .shell {
   display: flex;
   min-height: 100vh;
-  background-color: var(--color-bg);
+  background-color: var(--bg);
 }
 
 .shell-nav {
@@ -11,6 +11,13 @@
   padding: var(--space-5) var(--space-4);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.shell-nav-top {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-5);
 }
 
@@ -18,7 +25,7 @@
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--text);
   padding: 0 var(--space-2);
 }
 
@@ -32,28 +39,47 @@
   display: block;
   padding: var(--space-2);
   border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
+  color: var(--text-muted);
   font-weight: 500;
   font-size: 14px;
 }
 
 .shell-link:hover {
-  background-color: var(--color-surface-muted);
-  color: var(--color-text);
+  background-color: var(--accent-soft);
+  color: var(--text);
 }
 
 .shell-link.active {
-  background-color: var(--color-accent);
-  color: #FFFFFF;
+  background-color: var(--accent);
+  color: var(--surface);
+}
+
+.shell-user {
+  border-top: var(--border-thin);
+  padding-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.shell-user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  padding: 0 var(--space-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .shell-content {
   flex: 1;
+  min-width: 0;
   padding: var(--space-5) var(--space-6);
   max-width: 1040px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   .shell {
     flex-direction: column;
   }
@@ -66,7 +92,15 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  .shell-nav-top {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
   }
 
   .shell-brand {
@@ -77,6 +111,14 @@
     flex-direction: row;
     flex-wrap: wrap;
     gap: var(--space-2);
+  }
+
+  .shell-user {
+    border-top: none;
+    padding-top: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
   }
 
   .shell-content {

@@ -1,14 +1,15 @@
 :root {
   /* Palette */
-  --color-bg: #F6F4EF;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #EFECE4;
-  --color-text: #1C1B19;
-  --color-text-muted: #5E5B54;
-  --color-border: #D9D4C7;
-  --color-accent: #2F5D50;
-  --color-accent-hover: #254B40;
-  --color-alert: #B5453A;
+  --bg: #F5F3EE;
+  --surface: #FFFFFF;
+  --text: #1B1F24;
+  --text-muted: #5B6470;
+  --border: #DAD7CE;
+  --accent: #2F5F8F;
+  --accent-hover: #264E77;
+  --accent-soft: #E3ECF4;
+  --danger: #B5453A;
+  --focus-ring: #2F5F8F;
 
   /* Typography */
   --font-heading: "Fraunces", Georgia, serif;
@@ -16,7 +17,7 @@
 
   /* Layout & Borders */
   --radius-sm: 4px;
-  --border-thin: 1px solid var(--color-border);
+  --border-thin: 1px solid var(--border);
   --sidebar-width: 200px;
 
   /* Spacing */
