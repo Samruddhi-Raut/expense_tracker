@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 
 /**
- * GET /api/health
+ * GET /api/status
  * Returns API status and current MongoDB connection state.
  */
-export function getHealth(req, res) {
+export function getStatus(req, res) {
   const db = mongoose.connection.readyState === 1 ? "connected" : "disconnected";
   res.json({ status: "ok", db });
 }

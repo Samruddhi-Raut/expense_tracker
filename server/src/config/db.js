@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 /**
  * Connect to MongoDB using MONGO_URI from environment variables.
  * Logs connection status and allows the server to start even if the DB
- * is temporarily unreachable so /api/health can report "disconnected".
+ * is temporarily unreachable so /api/status can report "disconnected".
  */
 export async function connectDB() {
   const uri = process.env.MONGO_URI;
