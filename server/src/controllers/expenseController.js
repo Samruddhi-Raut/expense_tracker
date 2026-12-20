@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Expense from "../models/Expense.js";
 import { asyncHandler } from "../middleware/asyncHandler.js";
 
@@ -31,7 +32,10 @@ function createNotFoundError() {
 }
 
 export const createExpense = asyncHandler(async (req, res) => {
-  const expense = await Expense.create(pickAllowedFields(req.body));
+  const expense = await Expense.create({
+    ...pickAllowedFields(req.body),
+    user: req.user.id,
+  });
   res.status(201).json(expense);
 });
 
@@ -41,7 +45,7 @@ export const listExpenses = asyncHandler(async (req, res) => {
   const limit = Math.min(Number(req.query.limit) || 10, 50);
   const sort = SORT_MAP[req.query.sort] || SORT_MAP.date_desc;
 
-  const filter = {};
+  const filter = { user: req.user.id };
 
   if (category) {
     filter.category = category;
@@ -89,7 +93,12 @@ export const getExpenseSummary = asyncHandler(async (req, res) => {
   const end = new Date(Date.UTC(year, mon, 1));
 
   const byCategory = await Expense.aggregate([
-    { $match: { date: { $gte: start, $lt: end } } },
+    {
+      $match: {
+        user: new mongoose.Types.ObjectId(req.user.id),
+        date: { $gte: start, $lt: end },
+      },
+    },
     {
       $group: {
         _id: "$category",
@@ -120,7 +129,7 @@ export const getExpenseSummary = asyncHandler(async (req, res) => {
 });
 
 export const getExpenseById = asyncHandler(async (req, res) => {
-  const expense = await Expense.findById(req.params.id);
+  const expense = await Expense.findOne({ _id: req.params.id, user: req.user.id });
   if (!expense) {
     throw createNotFoundError();
   }
@@ -129,10 +138,14 @@ export const getExpenseById = asyncHandler(async (req, res) => {
 
 export const updateExpense = asyncHandler(async (req, res) => {
   const updates = pickAllowedFields(req.body);
-  const expense = await Expense.findByIdAndUpdate(req.params.id, updates, {
-    new: true,
-    runValidators: true,
-  });
+  const expense = await Expense.findOneAndUpdate(
+    { _id: req.params.id, user: req.user.id },
+    updates,
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
   if (!expense) {
     throw createNotFoundError();
   }
@@ -140,7 +153,10 @@ export const updateExpense = asyncHandler(async (req, res) => {
 });
 
 export const deleteExpense = asyncHandler(async (req, res) => {
-  const expense = await Expense.findByIdAndDelete(req.params.id);
+  const expense = await Expense.findOneAndDelete({
+    _id: req.params.id,
+    user: req.user.id,
+  });
   if (!expense) {
     throw createNotFoundError();
   }

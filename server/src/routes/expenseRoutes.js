@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { auth } from "../middleware/auth.js";
 import {
   createExpense,
   deleteExpense,
@@ -16,6 +17,8 @@ import {
 } from "../middleware/validators/expenseValidators.js";
 
 const router = Router();
+
+router.use(auth);
 
 router.post("/", validateCreateExpense, createExpense);
 router.get("/", validateListExpenses, listExpenses);
