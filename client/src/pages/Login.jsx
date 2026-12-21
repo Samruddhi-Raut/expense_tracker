@@ -37,61 +37,63 @@ export default function Login() {
 
   return (
     <div className="auth-page">
-      <div className="auth-brand">Kharcha</div>
-      <h1>Sign in</h1>
+      <div className="auth-header">
+        <div className="auth-brand">Kharcha</div>
+        <h1>Log in</h1>
+      </div>
 
-      {error && !Object.keys(fieldErrors).length ? (
-        <div className="alert" role="alert">
-          <span>{error}</span>
-        </div>
-      ) : null}
+      <div className="card">
+        {error && !Object.keys(fieldErrors).length ? (
+          <div className="alert" role="alert">
+            <span>{error}</span>
+          </div>
+        ) : null}
 
-      <form className="form-stack" onSubmit={handleSubmit} noValidate>
-        <div className="field">
-          <label htmlFor="login-email">Email</label>
-          <input
-            id="login-email"
-            type="email"
-            autoComplete="email"
-            className={`input ${fieldErrors.email ? "input-error" : ""}`}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-          {fieldErrors.email ? (
-            <span className="field-error">{fieldErrors.email}</span>
-          ) : null}
-        </div>
+        <form className="form-stack" onSubmit={handleSubmit} noValidate>
+          <div className="field">
+            <label htmlFor="login-email">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              autoComplete="email"
+              className={`input ${fieldErrors.email ? "input-error" : ""}`}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            {fieldErrors.email ? (
+              <span className="field-error">{fieldErrors.email}</span>
+            ) : null}
+          </div>
 
-        <div className="field">
-          <label htmlFor="login-password">Password</label>
-          <input
-            id="login-password"
-            type="password"
-            autoComplete="current-password"
-            className={`input ${fieldErrors.password ? "input-error" : ""}`}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-          {fieldErrors.password ? (
-            <span className="field-error">{fieldErrors.password}</span>
-          ) : null}
-        </div>
+          <div className="field">
+            <label htmlFor="login-password">Password</label>
+            <input
+              id="login-password"
+              type="password"
+              autoComplete="current-password"
+              className={`input ${fieldErrors.password ? "input-error" : ""}`}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            {fieldErrors.password ? (
+              <span className="field-error">{fieldErrors.password}</span>
+            ) : null}
+          </div>
 
-        <div className="form-actions">
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
-            {submitting ? "Signing in..." : "Sign in"}
+          <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
+            {submitting ? "Signing in..." : "Log in"}
           </button>
-        </div>
-      </form>
+        </form>
 
-      <p className="auth-footer">
-        No account?{" "}
-        <Link to="/register" className="text-link">
-          Register
-        </Link>
-      </p>
+        <p className="auth-footer">
+          Need an account?{" "}
+          <Link to="/register" className="text-link">
+            Register
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

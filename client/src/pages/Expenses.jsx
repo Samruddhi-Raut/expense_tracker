@@ -47,85 +47,76 @@ export default function Expenses() {
     <section>
       <div className="page-header">
         <h1>Expenses</h1>
-        <Link to="/expenses/new" className="btn btn-primary">
-          Add expense
-        </Link>
       </div>
 
-      <div className="filters-bar">
-        <div className="field">
-          <label htmlFor="filter-search">Search</label>
-          <input
-            id="filter-search"
-            type="search"
-            className="input"
-            placeholder="Title or note"
-            value={filters.search}
-            onChange={(e) => updateFilter("search", e.target.value)}
-          />
-        </div>
-
-        <div className="field">
-          <label htmlFor="filter-category">Category</label>
-          <select
-            id="filter-category"
-            className="select"
-            value={filters.category}
-            onChange={(e) => updateFilter("category", e.target.value)}
-          >
-            <option value="">All</option>
-            {EXPENSE_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="field">
-          <label htmlFor="filter-from">From</label>
-          <input
-            id="filter-from"
-            type="date"
-            className="input num"
-            value={filters.from}
-            onChange={(e) => updateFilter("from", e.target.value)}
-          />
-        </div>
-
-        <div className="field">
-          <label htmlFor="filter-to">To</label>
-          <input
-            id="filter-to"
-            type="date"
-            className="input num"
-            value={filters.to}
-            onChange={(e) => updateFilter("to", e.target.value)}
-          />
-        </div>
-
-        <div className="field">
-          <label htmlFor="filter-sort">Sort</label>
-          <select
-            id="filter-sort"
-            className="select"
-            value={filters.sort}
-            onChange={(e) => updateFilter("sort", e.target.value)}
-          >
-            <option value="date_desc">Date (newest)</option>
-            <option value="date_asc">Date (oldest)</option>
-            <option value="amount_desc">Amount (high to low)</option>
-            <option value="amount_asc">Amount (low to high)</option>
-          </select>
-        </div>
-
-        {hasActiveFilters ? (
-          <div>
-            <button type="button" className="btn" onClick={resetFilters}>
-              Reset
-            </button>
+      <div className="filters-card">
+        <div className="filters-bar">
+          <div className="field">
+            <label htmlFor="filter-category">Category</label>
+            <select
+              id="filter-category"
+              className="select"
+              value={filters.category}
+              onChange={(e) => updateFilter("category", e.target.value)}
+            >
+              <option value="">All categories</option>
+              {EXPENSE_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
           </div>
-        ) : null}
+
+          <div className="field">
+            <label htmlFor="filter-from">From date</label>
+            <input
+              id="filter-from"
+              type="date"
+              className="input num"
+              value={filters.from}
+              onChange={(e) => updateFilter("from", e.target.value)}
+            />
+          </div>
+
+          <div className="field">
+            <label htmlFor="filter-to">To date</label>
+            <input
+              id="filter-to"
+              type="date"
+              className="input num"
+              value={filters.to}
+              onChange={(e) => updateFilter("to", e.target.value)}
+            />
+          </div>
+
+          <div className="field">
+            <label htmlFor="filter-search">Search</label>
+            <input
+              id="filter-search"
+              type="search"
+              className="input"
+              placeholder="Search by title..."
+              value={filters.search}
+              onChange={(e) => updateFilter("search", e.target.value)}
+            />
+          </div>
+
+          <div className="field">
+            <label htmlFor="filter-sort">Sort</label>
+            <select
+              id="filter-sort"
+              className="select"
+              value={filters.sort}
+              onChange={(e) => updateFilter("sort", e.target.value)}
+            >
+              <option value="date_desc">Newest first</option>
+              <option value="date_asc">Oldest first</option>
+              <option value="amount_desc">Amount: high to low</option>
+              <option value="amount_asc">Amount: low to high</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       {deleteError ? (
@@ -144,22 +135,27 @@ export default function Expenses() {
           </button>
         </div>
       ) : expenses.length === 0 ? (
-        <div className="state-box">
-          <p className="muted">
-            {hasActiveFilters ? "No expenses match the selected filters." : "No expenses recorded yet."}
-          </p>
+        <div className="empty-card">
+          <div className="empty-title">
+            {hasActiveFilters ? "No expenses match these filters" : "No expenses recorded yet"}
+          </div>
+          <div className="empty-subtitle">
+            {hasActiveFilters
+              ? "Try widening your date range, changing the category, or clearing your search query."
+              : "Add your first expense to start tracking."}
+          </div>
           {hasActiveFilters ? (
-            <button type="button" className="btn btn-sm" onClick={resetFilters}>
+            <button type="button" className="btn" onClick={resetFilters}>
               Clear filters
             </button>
           ) : (
-            <Link to="/expenses/new" className="text-link">
+            <Link to="/expenses/new" className="btn btn-primary">
               Add expense
             </Link>
           )}
         </div>
       ) : (
-        <>
+        <div className="table-card">
           <div className="table-wrap">
             <table>
               <thead>
@@ -168,7 +164,7 @@ export default function Expenses() {
                   <th>Title</th>
                   <th>Category</th>
                   <th className="col-right">Amount</th>
-                  <th>Actions</th>
+                  <th className="col-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -177,8 +173,11 @@ export default function Expenses() {
                   const isDeleting = deletingId === expense._id;
 
                   return (
-                    <tr key={expense._id}>
-                      <td className="num">{formatDate(expense.date)}</td>
+                    <tr
+                      key={expense._id}
+                      className={isConfirming ? "row-confirming" : undefined}
+                    >
+                      <td className="num muted">{formatDate(expense.date)}</td>
                       <td>
                         <div>{expense.title}</div>
                         {expense.note ? (
@@ -187,24 +186,25 @@ export default function Expenses() {
                           </div>
                         ) : null}
                       </td>
-                      <td>{expense.category}</td>
+                      <td className="muted">{expense.category}</td>
                       <td className="col-right amount">{formatCurrency(expense.amount)}</td>
-                      <td>
+                      <td className="col-right">
                         <div className="row-actions">
                           {isConfirming ? (
                             <span className="confirm-inline">
-                              <span>Delete?</span>
+                              <span className="confirm-label">Delete?</span>
                               <button
                                 type="button"
-                                className="btn btn-sm btn-danger"
+                                className="btn-link btn-link-danger"
                                 disabled={isDeleting}
                                 onClick={() => handleDelete(expense._id)}
                               >
                                 {isDeleting ? "Deleting..." : "Yes"}
                               </button>
+                              <span className="muted">/</span>
                               <button
                                 type="button"
-                                className="btn btn-sm"
+                                className="btn-link"
                                 disabled={isDeleting}
                                 onClick={() => setConfirmId(null)}
                               >
@@ -215,13 +215,13 @@ export default function Expenses() {
                             <>
                               <Link
                                 to={`/expenses/${expense._id}/edit`}
-                                className="btn btn-sm"
+                                className="btn-link btn-link-accent"
                               >
                                 Edit
                               </Link>
                               <button
                                 type="button"
-                                className="btn btn-sm btn-danger"
+                                className="btn-link btn-link-danger"
                                 onClick={() => {
                                   setDeleteError("");
                                   setConfirmId(expense._id);
@@ -263,7 +263,7 @@ export default function Expenses() {
               </button>
             </div>
           </div>
-        </>
+        </div>
       )}
     </section>
   );

@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "test": "cross-env NODE_ENV=test \"NODE_OPTIONS=--experimental-vm-modules --no-experimental-webstorage\" jest --runInBand",
+    "test:coverage": "cross-env NODE_ENV=test \"NODE_OPTIONS=--experimental-vm-modules --no-experimental-webstorage\" jest --runInBand --coverage"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -17,5 +19,11 @@
     "helmet": "^9.0.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2"
   }
 }

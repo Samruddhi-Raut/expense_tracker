@@ -7,8 +7,9 @@
 .shell-nav {
   width: var(--sidebar-width);
   flex-shrink: 0;
+  background-color: var(--surface);
   border-right: var(--border-thin);
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-4) var(--space-3);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -18,15 +19,16 @@
 .shell-nav-top {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .shell-brand {
-  font-family: var(--font-heading);
-  font-size: 20px;
+  font-family: var(--font-body);
+  font-size: 16px;
   font-weight: 600;
   color: var(--text);
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-2) var(--space-3);
+  border-bottom: var(--border-thin);
 }
 
 .shell-links {
@@ -36,22 +38,31 @@
 }
 
 .shell-link {
-  display: block;
-  padding: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
-  color: var(--text-muted);
-  font-weight: 500;
-  font-size: 14px;
+  color: var(--text);
+  font-weight: 400;
+  font-size: 13px;
 }
 
 .shell-link:hover {
-  background-color: var(--accent-soft);
-  color: var(--text);
+  background-color: var(--bg);
 }
 
 .shell-link.active {
-  background-color: var(--accent);
-  color: var(--surface);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.shell-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: currentColor;
 }
 
 .shell-user {
@@ -64,19 +75,39 @@
 
 .shell-user-name {
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
-  padding: 0 var(--space-1);
+  padding: 0 var(--space-2);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.shell-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: none;
+  border: none;
+  padding: 4px var(--space-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}
+
+.shell-logout:hover {
+  background-color: color-mix(in srgb, var(--danger) 8%, var(--surface));
 }
 
 .shell-content {
   flex: 1;
   min-width: 0;
   padding: var(--space-5) var(--space-6);
-  max-width: 1040px;
+  max-width: 1200px;
 }
 
 @media (max-width: 720px) {
@@ -99,18 +130,19 @@
   .shell-nav-top {
     flex-direction: row;
     align-items: center;
-    gap: var(--space-4);
+    gap: var(--space-3);
     flex-wrap: wrap;
   }
 
   .shell-brand {
     padding: 0;
+    border-bottom: none;
   }
 
   .shell-links {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
   .shell-user {
@@ -118,7 +150,7 @@
     padding-top: 0;
     flex-direction: row;
     align-items: center;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
   .shell-content {

@@ -23,6 +23,18 @@ export function formatDate(dateInput) {
   return dateFormatter.format(date);
 }
 
+const shortDateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "short",
+});
+
+export function formatShortDate(dateInput) {
+  if (!dateInput) return "";
+  const date = new Date(dateInput);
+  if (Number.isNaN(date.getTime())) return "";
+  return shortDateFormatter.format(date);
+}
+
 export function toInputDate(dateInput) {
   if (!dateInput) return "";
   const date = new Date(dateInput);
